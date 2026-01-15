@@ -1,0 +1,1 @@
+main_stim_use()  % 启动主程序

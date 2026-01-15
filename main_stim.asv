@@ -1,0 +1,39 @@
+clc; clear; close all;
+
+% --- 1. 定义默认参数配置 (类似 argparse 的配置区) ---
+defaults.Intensity = 1.0;  % mA
+defaults.Frequency = 6.0;  % Hz
+defaults.Duration  = 20;   % s
+defaults.PhaseDiff = 90;   % deg
+
+% 定义 UDP 通信参数
+arguments
+        % --- 定义参数组、默认值和验证规则 ---
+        options.Intensity (1,1) double {mustBePositive} = 1.0       % 默认 1.0 mA
+        options.Frequency (1,1) double {mustBePositive} = 6.0       % 默认 6.0 Hz
+        options.Duration  (1,1) double {mustBeInteger, mustBePositive} = 20 % 默认 20 s
+        options.PhaseDiff (1,1) double = 90                         % 默认 90 度
+
+        % 网络参数也可以放在这里，方便临时修改
+        options.DeviceIP  (1,1) string = "255.255.255.255"
+        options.Port      (1,1) double {mustBeInteger} = 8080
+end
+
+while true
+    fprintf('\n请输入调控参数 (直接回车可使用括号内的默认值):\n');
+    
+    % 执行指令发送流程
+    run_trigger(intensity, frequency, duration, phase_diff);
+
+    fprintf('\n[READY] 准备好下一次指令传递。输入 "q" 退出，或按回车继续。\n');
+    quit_cmd = input('', 's');
+    if strcmpi(strip(quit_cmd), 'q')
+        break; 
+    end
+
+end
+fprintf('\n[!] 程序已手动停止。\n');
+
+
+
+
